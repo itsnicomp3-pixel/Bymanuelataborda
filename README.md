@@ -36,3 +36,8 @@ y la clave de la agenda es `manuela`.
 Las claves nunca van en el código. Se ponen en Netlify › Project configuration › Environment variables:
 `ADMIN_CLAVE` (clave de la agenda), `ADELANTO`, `MINUTOS_TRANSFERENCIA`, `SITE_URL`.
 Más detalle en `PUBLICAR-Y-CONECTAR-BOLD.md`.
+
+## Trabajar entre dos
+
+Antes de empezar a editar, trae lo último que subió el otro: `git pull`.
+Al terminar: `git add -A`, `git commit -m "qué cambiaste"` y `git push`. Netlify publica solo.
