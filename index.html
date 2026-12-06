@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elige tu plantilla · By Manuela Taborda</title>
+<link rel="icon" href="assets/img/monograma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Montserrat:wght@400;600;800&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3EA;--ink:#1F1612;--muted:#5E524A;--line:#D9D2C3;--wine:#862F26;--terra:#C93E20}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Montserrat",system-ui,sans-serif;padding:clamp(32px,6vw,80px) clamp(16px,4vw,48px)}
+.wrap{max-width:1240px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+header img{height:60px;width:auto}
+h1{font:800 clamp(32px,4vw,52px)/1 "Montserrat";letter-spacing:-.03em;text-transform:uppercase;margin-top:20px}
+header p{max-width:46ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+a.t{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s}
+a.t:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(31,22,18,.45)}
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee}
+.frame iframe{position:absolute;top:0;left:0;width:1440px;height:1800px;border:0;transform-origin:0 0;pointer-events:none}
+.info{padding:22px 24px 26px;display:grid;gap:8px}
+.info b{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.info h2{font-size:30px;line-height:1.1;font-weight:500}
+.info p{color:var(--muted);font-size:15px}
+.swatches{display:flex;gap:6px;margin-top:6px}
+.swatches i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.go{margin-top:8px;font-weight:600;color:var(--wine)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><img src="assets/img/firma.png" alt="By Manuela Taborda"><h1>Elige tu plantilla</h1></div>
+    <p>Tres versiones de la nueva web con el mismo contenido real: servicios, precios, tecnología, planes y fotos del estudio. Abre cada una y quédate con la que más se sienta By Manuela.</p>
+  </header>
+  <div class="grid">
+    <a class="t" href="plantilla-1-esencia.html">
+      <div class="frame"><iframe src="plantilla-1-esencia.html" title="Vista previa Esencia" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><b>Plantilla 1</b><h2 style="font-family:'Cormorant Garamond',serif">Esencia</h2><p>Editorial y serena. Serif elegante, crema y vino, Manuela al frente. Para transmitir lujo tranquilo y confianza.</p><div class="swatches"><i style="background:#F7F3EA"></i><i style="background:#EEEADF"></i><i style="background:#862F26"></i><i style="background:#C93E20"></i></div><span class="go">Abrir Esencia →</span></div>
+    </a>
+    <a class="t" href="plantilla-2-ritual.html">
+      <div class="frame"><iframe src="plantilla-2-ritual.html" title="Vista previa Ritual" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><b>Plantilla 2</b><h2 style="font-family:'Montserrat';font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:28px">Ritual</h2><p>Fotográfica y con fuerza. Montserrat en mayúsculas como en tus piezas de Canva, terracota y bordes suaves. Para alto impacto en redes.</p><div class="swatches"><i style="background:#EEEADF"></i><i style="background:#1F1612"></i><i style="background:#B8391C"></i><i style="background:#F2C9BC"></i></div><span class="go">Abrir Ritual →</span></div>
+    </a>
+    <a class="t" href="plantilla-3-alquimia.html">
+      <div class="frame"><iframe src="plantilla-3-alquimia.html" title="Vista previa Alquimia" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="info"><b>Plantilla 3</b><h2 style="font-family:'Instrument Serif',serif;font-weight:400">Alquimia</h2><p>Innovadora y de autor. Vino profundo, fotos en arco como los espejos del estudio, precios que cambian según el largo y tecnología con vista previa.</p><div class="swatches"><i style="background:#5C1E18"></i><i style="background:#F4EEE3"></i><i style="background:#D54721"></i><i style="background:#F2C9BC"></i></div><span class="go">Abrir Alquimia →</span></div>
+    </a>
+  </div>
+</div>
+<script>
+// Escala cada vista previa al ancho de su marco
+const fit = () => document.querySelectorAll('.frame').forEach(f => { f.querySelector('iframe').style.transform = `scale(${f.clientWidth / 1440})`; });
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

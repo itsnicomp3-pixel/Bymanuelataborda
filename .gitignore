@@ -1,0 +1,11 @@
+# Claves y datos locales (nunca se suben)
+.env
+.data/
+
+# Se generan solos
+node_modules/
+.netlify/
+dist/
+
+# Respaldos y originales pesados (se quedan solo en el computador)
+assets/raw/

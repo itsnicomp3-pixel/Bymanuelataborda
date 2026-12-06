@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda y contactos · By Manuela Taborda</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/monograma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEEADF;--paper:#F7F3EA;--ink:#1F1612;--muted:#5E524A;--line:#CFC6B4;--terra:#B8391C;--pink:#F2C9BC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "Montserrat",system-ui,sans-serif;padding:clamp(16px,4vw,40px)}
+.wrap{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h1{font:800 32px/1 "Montserrat";text-transform:uppercase;letter-spacing:-.03em}
+form{display:flex;gap:8px}
+input{font:500 15px "Montserrat";padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper)}
+button{font:700 14px "Montserrat";padding:12px 18px;border-radius:999px;border:0;background:var(--terra);color:#fff;cursor:pointer}
+label{display:flex;gap:8px;align-items:center;font-size:14px}
+.day{margin-top:28px}
+.day h2{font:800 16px/1 "Montserrat";text-transform:uppercase;letter-spacing:.04em;color:var(--terra);margin-bottom:10px}
+.row{display:grid;grid-template-columns:90px 1.2fr 1.4fr 1fr 110px;gap:12px;align-items:center;background:var(--paper);border-radius:14px;padding:14px 18px;margin-bottom:8px}
+.row b{font-size:17px}
+.row small{display:block;color:var(--muted)}
+.st{justify-self:end;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--line)}
+.st.pagada{background:var(--terra);color:#fff}
+.st.pendiente{background:var(--pink);color:var(--terra)}
+.empty,.err{margin-top:32px;color:var(--muted)}
+.err{color:var(--terra);font-weight:600}
+a{color:var(--terra)}
+.tabs{display:flex;gap:8px;margin:0 0 20px}
+.tabs button{background:var(--paper);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tools button{background:var(--ink)}
+.crow{display:grid;grid-template-columns:1.2fr 1fr 1.6fr 110px;gap:12px;align-items:center;background:var(--paper);border-radius:14px;padding:14px 18px;margin-bottom:8px}
+.crow small{display:block;color:var(--muted)}
+.crow .f{justify-self:end;font-size:13px;color:var(--muted)}
+.total{margin:20px 0 10px;color:var(--muted);font-weight:600}
+@media (max-width:760px){.crow{grid-template-columns:1fr}.crow .f{justify-self:start}}
+.row.pendiente{box-shadow:inset 4px 0 0 var(--terra)}
+.row.vencida,.row.liberada,.row.rechazada{opacity:.65}
+.acc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.acc small{margin-right:auto;color:var(--muted);font-weight:600}
+.acc button{padding:10px 16px;font-size:13px}
+.acc button.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.acc button[disabled]{opacity:.5}
+.aviso{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:var(--pink);color:var(--terra);font-weight:700}
+.aviso[hidden]{display:none}
+@media (max-width:760px){.row{grid-template-columns:70px 1fr;}.row > :nth-child(n+3){grid-column:2}.st{justify-self:start}.row > .acc{grid-column:1/-1}.acc small{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Agenda y contactos</h1>
+    <form id="f"><input id="clave" type="password" placeholder="Clave" autocomplete="current-password" aria-label="Clave"><button>Entrar</button></form>
+  </header>
+  <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="citas">Citas</button><button type="button" role="tab" aria-selected="false" data-tab="contactos">Contactos de planes</button></div>
+  <div id="p-citas">
+    <p class="aviso" id="aviso" role="status" hidden></p>
+    <label><input type="checkbox" id="todas"> Ver también citas pasadas y no pagadas</label>
+    <div id="out"><p class="empty">Escribe tu clave para ver las citas.</p></div>
+  </div>
+  <div id="p-contactos" hidden>
+    <div class="tools"><span>Personas que pidieron información de un plan.</span><button type="button" id="csv">Descargar Excel (CSV)</button></div>
+    <div id="cout"><p class="empty">Escribe tu clave para ver los contactos.</p></div>
+  </div>
+</div>
+<script>
+(() => {
+  const out = document.getElementById('out'), f = document.getElementById('f'), clave = document.getElementById('clave'), todas = document.getElementById('todas');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const larga = d => { const x = new Date(d + 'T12:00:00Z'); return `${DIAS[x.getUTCDay()]} ${x.getUTCDate()} de ${MESES[x.getUTCMonth()]}`; };
+  const h12 = h => { const [H, M] = h.split(':').map(Number); return `${((H + 11) % 12) + 1}:${String(M).padStart(2,'0')} ${H < 12 ? 'a. m.' : 'p. m.'}`; };
+  try { clave.value = sessionStorage.getItem('bmt-clave') || ''; } catch {}
+
+  async function ver() {
+    if (!clave.value) return;
+    const r = await fetch('/api/citas' + (todas.checked ? '?todas=1' : ''), { headers: { 'x-clave': clave.value }, cache: 'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { out.innerHTML = `<p class="err">${esc(d.error || 'No se pudo cargar')}</p>`; return; }
+    try { sessionStorage.setItem('bmt-clave', clave.value); } catch {}
+    let citas = d.citas;
+    if (!todas.checked) citas = citas.filter(c => c.estado === 'pagada' || c.estado === 'pendiente');
+    const espera = d.citas.filter(c => c.estado === 'pendiente').length;
+    aviso.hidden = !espera;
+    aviso.textContent = espera ? `${espera} cita${espera === 1 ? '' : 's'} esperando que confirmes la transferencia` : '';
+    if (!citas.length) { out.innerHTML = '<p class="empty">No hay citas agendadas.</p>'; return; }
+    const grupos = {};
+    citas.forEach(c => (grupos[c.fecha] ||= []).push(c));
+    const ETIQUETA = { pagada: 'pagada', pendiente: 'esperando pago', vencida: 'vencida', liberada: 'liberada', rechazada: 'rechazada' };
+    const queda = c => { const m = Math.max(0, Math.round((c.vence - Date.now()) / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+    const acciones = c => c.estado === 'pagada' ? '' : `<span class="acc">
+        ${c.estado === 'pendiente' ? `<small>El cupo se libera en ${queda(c)}</small>` : ''}
+        <button type="button" data-accion="pagada" data-id="${esc(c.orderId)}">Marcar pagada</button>
+        ${c.estado === 'pendiente' ? `<button type="button" class="sec" data-accion="liberar" data-id="${esc(c.orderId)}">Liberar cupo</button>` : ''}</span>`;
+    out.innerHTML = Object.entries(grupos).map(([fecha, cs]) => `<section class="day"><h2>${larga(fecha)}</h2>${cs.map(c => `
+      <div class="row ${esc(c.estado)}"><b>${h12(c.hora)}</b><span>${esc(c.servicio)}${c.nota ? `<small>${esc(c.nota)}</small>` : ''}</span>
+      <span>${esc(c.nombre)}<small><a href="https://wa.me/57${esc(c.telefono.replace(/\D/g,'').slice(-10))}" target="_blank" rel="noopener">${esc(c.telefono)}</a> · ${esc(c.email)}</small></span>
+      <span>Adelanto $${Number(c.monto).toLocaleString('es-CO')}<small>${esc(c.metodo || '')}${c.confirmadaPor ? ' · confirmada a mano' : ''}</small></span>
+      <span class="st ${esc(c.estado)}">${esc(ETIQUETA[c.estado] || c.estado)}</span>${acciones(c)}</div>`).join('')}</section>`).join('');
+  }
+  const aviso = document.getElementById('aviso');
+
+  // Confirmar una transferencia Nequi o liberar el cupo
+  out.addEventListener('click', async e => {
+    const b = e.target.closest('[data-accion]');
+    if (!b) return;
+    const fila = b.closest('.row');
+    const quien = fila.querySelector('span:nth-of-type(2)').firstChild.textContent.trim();
+    const pregunta = b.dataset.accion === 'pagada'
+      ? `¿Ya te llegó el adelanto de ${quien}? La cita quedará confirmada.`
+      : `¿Liberar el horario de ${quien}? Otra persona podrá tomarlo.`;
+    if (!confirm(pregunta)) return;
+    b.disabled = true;
+    const r = await fetch('/api/citas', { method: 'POST', headers: { 'x-clave': clave.value, 'content-type': 'application/json' },
+      body: JSON.stringify({ orderId: b.dataset.id, accion: b.dataset.accion }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { alert(d.error || 'No se pudo guardar.'); b.disabled = false; return; }
+    ver();
+  });
+  const cout = document.getElementById('cout');
+  const wa = n => 'https://wa.me/57' + String(n).replace(/\D/g, '').slice(-10);
+  async function verContactos() {
+    if (!clave.value) return;
+    const r = await fetch('/api/contacto', { headers: { 'x-clave': clave.value }, cache: 'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { cout.innerHTML = `<p class="err">${esc(d.error || 'No se pudo cargar')}</p>`; return; }
+    if (!d.contactos.length) { cout.innerHTML = '<p class="empty">Todavía no hay contactos.</p>'; return; }
+    cout.innerHTML = `<p class="total">${d.contactos.length} contacto${d.contactos.length === 1 ? '' : 's'}</p>` + d.contactos.map(c => {
+      const ult = c.intereses[c.intereses.length - 1] || {};
+      const otros = c.intereses.length > 1 ? `<small>${c.intereses.length} consultas</small>` : '';
+      return `<div class="crow"><span><b>${esc(c.nombre)}</b><small>${esc(c.email)}</small></span>
+        <span><a href="${wa(c.celular)}" target="_blank" rel="noopener">${esc(c.celular)}</a></span>
+        <span>${esc(ult.interes || '')}${otros}</span>
+        <span class="f">${new Date(c.actualizado).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}</span></div>`;
+    }).join('');
+  }
+  document.getElementById('csv').addEventListener('click', async () => {
+    const r = await fetch('/api/contacto?formato=csv', { headers: { 'x-clave': clave.value }, cache: 'no-store' });
+    if (!r.ok) { cout.insertAdjacentHTML('afterbegin', '<p class="err">Escribe tu clave primero.</p>'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await r.blob());
+    a.download = 'contactos-bymanuela.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    document.getElementById('p-citas').hidden = b.dataset.tab !== 'citas';
+    document.getElementById('p-contactos').hidden = b.dataset.tab !== 'contactos';
+  }));
+  f.addEventListener('submit', e => { e.preventDefault(); ver(); verContactos(); });
+  todas.addEventListener('change', ver);
+  ver(); verContactos();
+  setInterval(() => { if (!document.hidden) { ver(); verContactos(); } }, 60000);
+})();
+</script>
+</body>
+</html>

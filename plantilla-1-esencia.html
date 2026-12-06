@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By Manuela Taborda · Terapias capilares en Pereira</title>
+<meta name="description" content="Hair Studio privado en Cerritos, Pereira. Diagnóstico con tricoscopio, terapias capilares personalizadas y tratamientos para el cuero cabelludo.">
+<meta name="theme-color" content="#F7F3EA">
+<meta property="og:title" content="By Manuela Taborda · Terapias capilares">
+<meta property="og:description" content="Una terapia capilar, y se te reinicia la vida.">
+<meta property="og:image" content="assets/img/manuela.webp">
+<link rel="icon" href="assets/img/monograma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plantilla 1 · Esencia — editorial, crema y vino */
+:root{
+  --bg:#F7F3EA; --alt:#EEEADF; --ink:#1F1612; --muted:#5E524A; --line:#D9D2C3;
+  --wine:#862F26; --wine-d:#6E241C; --terra:#C93E20; --pink:#F2C9BC;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Montserrat", system-ui, sans-serif;
+  --wrap:1200px; --gut:clamp(20px,4vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gut), var(--wrap));margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-size:28px;line-height:1.15}
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.muted{color:var(--muted)}
+.lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:54ch}
+.price{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid var(--wine);background:var(--wine);color:#fff;
+  font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn:hover{background:var(--wine-d);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--ghost{background:transparent;color:var(--wine)}
+.btn--ghost:hover{background:var(--wine);color:#fff}
+.link{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .3s}
+.link:hover{background-size:100% 1px}
+.link span{display:inline-block;transition:transform .25s}
+.link:hover span{transform:translateX(4px)}
+
+/* Encabezado */
+.site-head{position:sticky;top:0;z-index:50;background:var(--bg);transition:box-shadow .3s}
+.site-head.scrolled{box-shadow:0 1px 0 var(--line)}
+.head-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo img{height:46px;width:auto}
+.nav{display:flex;gap:30px;list-style:none}
+.nav a{font-size:14px;font-weight:500;text-decoration:none;background:linear-gradient(var(--wine),var(--wine)) 0 100%/0 1px no-repeat;padding-bottom:4px;transition:background-size .3s}
+.nav a:hover{background-size:100% 1px}
+.head-cta{min-height:44px;padding:0 20px}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.menu-btn span{display:block;width:24px;height:1.5px;background:var(--ink);margin:6px auto;transition:transform .3s}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+
+/* Secciones */
+section{padding-block:clamp(72px,10vw,128px)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.head-row p{max-width:44ch}
+.alt{background:var(--alt)}
+
+/* Hero */
+.hero{padding-block:clamp(32px,5vw,64px) clamp(64px,8vw,104px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px);margin:22px 0 26px}
+.hero h1 em{font-style:italic;color:var(--wine)}
+.hero-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:36px}
+.hero-fact{display:flex;gap:28px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-fact div{font-size:14px;color:var(--muted)}
+.hero-fact strong{display:block;font:500 30px/1.1 var(--serif);color:var(--ink)}
+.hero-media{position:relative}
+.hero-media .main{aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-media .mono{position:absolute;left:-44px;bottom:40px;width:120px;height:120px;background:var(--bg);border-radius:50%;padding:12px}
+[data-enter]{animation:enter 1s cubic-bezier(.2,.7,.2,1) both}
+[data-enter] .hero-media{animation:enter 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Diagnóstico */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.split img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.diag-price{display:flex;align-items:baseline;gap:16px;margin:28px 0;padding:22px 0;border-block:1px solid var(--line)}
+.diag-price strong{font:500 54px/1 var(--serif);color:var(--wine)}
+.ticks{list-style:none;display:grid;gap:10px;margin:20px 0 30px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.7em;width:14px;height:1px;background:var(--terra)}
+
+/* Terapias */
+.therapies{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 28px}
+.card{display:flex;flex-direction:column;text-decoration:none;transition:transform .3s}
+.card:hover{transform:translateY(-2px)}
+.card .ph{overflow:hidden;aspect-ratio:4/5;margin-bottom:22px;background:var(--alt)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.03)}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:15.5px}
+.card .prices{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:18px;font-size:15px}
+.card .prices span{color:var(--muted)}
+.card .prices b{font-weight:600}
+.includes{margin-top:56px;padding:24px 28px;border:1px solid var(--line);display:flex;gap:16px 40px;flex-wrap:wrap;align-items:center;font-size:15px}
+.includes strong{font:500 22px/1.2 var(--serif)}
+
+/* Listas con precio */
+.menu-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.menu-col{grid-column:span 6}
+.menu-col .t-label{margin-bottom:12px}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rows li b{font-weight:600}
+.rows li p{grid-column:1/-1;color:var(--muted);font-size:15.5px;max-width:60ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+.pair img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* Tecnología */
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tech article{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:12px;transition:background .3s}
+.tech article:hover{background:#fff}
+.tech img{width:72px;height:72px;object-fit:cover;border-radius:50%}
+.tech h3{font-size:22px}
+.tech p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.tech .quote{background:var(--wine);color:#F7F3EA;justify-content:center}
+.tech .quote:hover{background:var(--wine-d)}
+.tech .quote p{color:#F2E5DA;font:500 26px/1.2 var(--serif);font-style:italic}
+
+/* Proceso */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{list-style:none;padding-top:28px;border-top:1px solid var(--ink)}
+.steps li::before{counter-increment:s;content:"0" counter(s);display:block;font:500 64px/1 var(--serif);color:var(--wine);margin-bottom:20px}
+.steps h3{margin-bottom:10px}
+
+/* Planes */
+.plans{width:100%;border-collapse:collapse;font-size:16px}
+.plans th{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 14px;border-bottom:1px solid var(--ink)}
+.plans td{padding:22px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.plans td:first-child{font:500 24px/1.2 var(--serif)}
+.plans .num{text-align:right;font-variant-numeric:tabular-nums}
+.plans s{color:var(--muted)}
+.plans .save{color:var(--terra);font-weight:600}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;font-size:15px;color:var(--muted)}
+.terms b{display:block;color:var(--ink);margin-bottom:4px}
+
+/* Testimonios */
+.story{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:center}
+.story blockquote{font:500 clamp(30px,3.6vw,48px)/1.15 var(--serif)}
+.story blockquote em{color:var(--wine)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.slot{aspect-ratio:9/16;border:1px dashed var(--muted);display:grid;place-items:center;text-align:center;padding:20px;font-size:14px;color:var(--muted);text-decoration:none;transition:border-color .3s,color .3s}
+.slot:hover{border-color:var(--wine);color:var(--wine)}
+
+/* Tienda y formación */
+.shop{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.shop .rows-wrap{grid-column:span 5}
+.shop .offers{grid-column:7/span 6;display:grid;gap:28px}
+.offer{padding:32px;background:var(--alt);text-decoration:none;display:block;transition:transform .3s}
+.offer:hover{transform:translateY(-2px)}
+.offer h3{margin:10px 0}
+.offer .price{font:500 30px/1 var(--serif);color:var(--wine);display:block;margin-top:14px}
+
+/* Visita */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--alt)}
+.visit-panel{padding:clamp(32px,5vw,64px)}
+.visit-panel address{font:500 clamp(28px,3vw,40px)/1.15 var(--serif);font-style:normal;margin:18px 0 28px}
+.visit-panel address a{text-decoration:none;background:linear-gradient(var(--wine),var(--wine)) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.visit-panel address a:hover{background-size:100% 1px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:15.5px;margin-bottom:32px}
+.facts b{display:block;margin-bottom:4px}
+.visit img{width:100%;height:100%;object-fit:cover;min-height:520px}
+
+/* Pie */
+footer{padding:72px 0 120px;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;font-size:15px}
+.foot img{height:56px;width:auto;margin-bottom:16px}
+.foot h4{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a{text-decoration:none;color:var(--muted)}
+.foot a:hover{color:var(--wine)}
+.legal{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+/* Barra del teléfono */
+.actionbar{display:none}
+
+/* Aparición */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .nav{gap:20px}
+  .therapies{grid-template-columns:repeat(2,1fr)}
+  .tech{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .head-cta{display:none}
+  .nav{position:fixed;inset:84px 0 0;background:var(--bg);flex-direction:column;gap:0;padding:24px var(--gut);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.3s}
+  .nav.is-open{opacity:1;transform:none;pointer-events:auto}
+  .nav a{display:block;font:500 34px/1.2 var(--serif);padding:14px 0;border-bottom:1px solid var(--line)}
+  .hero-grid,.split,.story,.visit{grid-template-columns:1fr}
+  .hero-media .mono{left:auto;right:16px;bottom:-40px;width:96px;height:96px}
+  .menu-col,.shop .rows-wrap,.shop .offers{grid-column:1/-1}
+  .steps,.terms,.slots{grid-template-columns:1fr}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .plans th:nth-child(3),.plans td:nth-child(3){display:none}
+  .visit img{min-height:0;aspect-ratio:4/5}
+}
+@media (max-width:560px){
+  .therapies{grid-template-columns:1fr}
+  .tech{grid-template-columns:1fr 1fr}
+  .tech article{padding:18px}
+  .pair{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .slots{grid-template-columns:1fr 1fr}
+  .plans td:first-child{font-size:20px}
+  .actionbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;transform:translateY(140%);transition:transform .4s}
+  .actionbar.show{transform:none}
+  .actionbar .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap head-bar">
+    <a class="logo" href="#top" aria-label="By Manuela Taborda, inicio"><img src="assets/img/firma.png" alt="By Manuela Taborda · Terapias capilares" width="200" height="56"></a>
+    <ul class="nav" data-menu>
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+      <li><a href="#terapias">Terapias</a></li>
+      <li><a href="#tecnologia">Tecnología</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#visita">Visítanos</a></li>
+    </ul>
+    <a class="btn head-cta" href="https://wa.me/573206750506?text=Hola%20Manuela%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n%20capilar" target="_blank" rel="noopener">Agendar</a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" data-enter>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label">Hair Studio privado · Cerritos, Pereira</p>
+      <h1>Terapias capilares para un cabello que <em>vuelve a la vida</em></h1>
+      <p class="lead">Recuperamos la fibra capilar y la salud de tu cuero cabelludo con diagnóstico, protocolos personalizados y tecnología de luz roja y ozono. Lejos de la peluquería convencional.</p>
+      <div class="hero-actions">
+        <a class="btn" data-hero-cta href="https://wa.me/573206750506?text=Hola%20Manuela%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n%20capilar" target="_blank" rel="noopener">Agenda tu valoración</a>
+        <a class="link" href="#terapias">Ver terapias <span>→</span></a>
+      </div>
+      <div class="hero-fact">
+        <div><strong>30 min</strong>diagnóstico con tricoscopio</div>
+        <div><strong>11</strong>equipos en cada sesión</div>
+        <div><strong>4</strong>citas al día, solo para ti</div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img class="main" src="assets/img/manuela.webp" alt="Manuela Taborda atendiendo a una clienta en el estudio" width="1320" height="2350" fetchpriority="high">
+      <img class="mono" src="assets/img/monograma.png" alt="" width="120" height="120">
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="alt" id="diagnostico">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="label">El primer paso</p>
+      <h2>Primero miramos tu cabello de cerca</h2>
+      <p class="lead" style="margin-top:20px">Con el tricoscopio vemos tu cuero cabelludo y tu fibra en detalle. Así identificamos lo que necesitas y diseñamos tu protocolo, sin adivinar.</p>
+      <div class="diag-price"><strong class="price">$50.000</strong><span class="muted">Valoración presencial · 30 minutos. Se descuenta si tomas tu terapia el mismo día.</span></div>
+      <ul class="ticks">
+        <li>Diagnóstico con tricoscopio</li>
+        <li>Cronograma capilar y guía de cuidado en casa</li>
+        <li>Tarjeta de fidelización desde tu primera cita</li>
+      </ul>
+      <a class="link" href="https://wa.me/573206750506?text=Hola%20Manuela%2C%20quiero%20mi%20diagn%C3%B3stico%20con%20tricoscopio" target="_blank" rel="noopener">Reservar diagnóstico <span>→</span></a>
+    </div>
+    <img class="rv" src="assets/img/tricoscopio.webp" alt="Tricoscopio mostrando la fibra capilar ampliada" width="1400" height="2488" loading="lazy">
+  </div>
+</section>
+
+<!-- TERAPIAS PARA TU CABELLO -->
+<section id="terapias">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><p class="label">Terapias para tu cabello</p><h2 style="margin-top:14px">Un protocolo para cada hebra</h2></div>
+      <p class="muted">Cada terapia se adapta a tus hábitos y rutina. Precios para cabellos cortos (hasta los hombros) y otros largos.</p>
+    </div>
+    <div class="therapies">
+      <a class="card rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20la%20Terapia%20Bajo%20Cero" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/bajo-cero.webp" alt="Cabello liso y brillante después de la terapia Bajo Cero" width="1320" height="2348" loading="lazy"></div>
+        <h3>Bajo Cero</h3>
+        <p>Repone proteínas y queratina. Brillo espejo inmediato y hasta 60% menos frizz por 3 meses.</p>
+        <div class="prices"><span>Corto <b class="price">$210.000</b></span><span>Largo <b class="price">$260.000</b></span></div>
+      </a>
+      <a class="card rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20la%20Terapia%20Bio%20Molecular" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/biomolecular.webp" alt="Resultado de la terapia Bio Molecular" width="1320" height="2348" loading="lazy"></div>
+        <h3>Bio Molecular</h3>
+        <p>Aminoácidos, aceites vegetales, vitaminas A, E y B y ceramidas para el frizz por falta de lípidos.</p>
+        <div class="prices"><span>Corto <b class="price">$210.000</b></span><span>Largo <b class="price">$260.000</b></span></div>
+      </a>
+      <a class="card rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20la%20Terapia%20%C3%81cido%20Hialur%C3%B3nico" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/hialuronico.webp" alt="Resultado de la terapia de Ácido Hialurónico" width="1320" height="2348" loading="lazy"></div>
+        <h3>Ácido Hialurónico</h3>
+        <p>Devuelve y retiene la hidratación. Corrige puntas abiertas, con efecto liso del 60% hasta por 3 meses.</p>
+        <div class="prices"><span>Corto <b class="price">$210.000</b></span><span>Largo <b class="price">$260.000</b></span></div>
+      </a>
+      <a class="card rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20la%20Terapia%20S.O.S" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sos.webp" alt="Cabello reparado con la terapia S.O.S" width="750" height="1000" loading="lazy"></div>
+        <h3>S.O.S</h3>
+        <p>Reparación intensiva para cabello elástico o con textura de chicle. Recupera hasta un 80% en la primera sesión.</p>
+        <div class="prices"><span>Corto <b class="price">$210.000</b></span><span>Largo <b class="price">$260.000</b></span></div>
+      </a>
+      <a class="card rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20la%20Nanoterapia" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/nanoterapia.webp" alt="Cabello largo y liso después de la Nanoterapia" width="1400" height="1866" loading="lazy"></div>
+        <h3>Nanoterapia</h3>
+        <p>Alisado progresivo artesanal solo en la raíz y terapia reparadora de medios a puntas, según tu diagnóstico.</p>
+        <div class="prices"><span>Desde <b class="price">$290.000</b></span><span>Extra largo <b class="price">$420.000</b></span></div>
+      </a>
+      <a class="card rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20la%20Terapia%20Kids" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/kids.webp" alt="Niña después de la Terapia Kids" width="1320" height="2348" loading="lazy"></div>
+        <h3>Kids</h3>
+        <p>Componentes 100% veganos con flor de iris, macadamia y arginina. Adiós a los tirones al peinar.</p>
+        <div class="prices"><span>Todas las edades</span><span><b class="price">$190.000</b></span></div>
+      </a>
+    </div>
+    <div class="includes rv">
+      <strong>Todas incluyen</strong>
+      <span>Diagnóstico con tricoscopio</span><span>Experiencia en el estudio</span><span>Asesoría personalizada</span><span>Cronograma capilar</span>
+    </div>
+  </div>
+</section>
+
+<!-- CUERO CABELLUDO Y RITUALES -->
+<section class="alt" id="rituales">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><p class="label">Cuero cabelludo y cápsula de rituales</p><h2 style="margin-top:14px">Un cabello sano nace de una raíz sana</h2></div>
+      <p class="muted">Terapias para nivelar el pH de tu cuero cabelludo y rituales con aromaterapia y ozonoterapia.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-col rv">
+        <p class="label">Cuero cabelludo</p>
+        <ul class="rows">
+          <li><b>Detox</b><b class="price">$150.000</b><p>Acción dermocalmante con camomila, aloe vera y té verde. Para grasa, picazón o descamación.</p></li>
+          <li><b>Alta Frecuencia</b><b class="price">$150.000</b><p>Fototerapia que fortalece el cabello que está por nacer y aumenta el riego sanguíneo.</p></li>
+          <li><b>Men Care</b><b class="price">$150.000</b><p>Ritual dermocalmante exclusivo para hombres. Previene la miniaturización de la hebra.</p></li>
+        </ul>
+        <p class="muted" style="font-size:14px;margin-top:14px">Detox y Alta Frecuencia no incluyen secado ni planchado.</p>
+      </div>
+      <div class="menu-col rv">
+        <p class="label">Cápsula de rituales</p>
+        <ul class="rows">
+          <li><b>Ritual de Rizos</b><b class="price">$220.000</b><p>Humedad, elasticidad y definición para rizos muy secos o en transición.</p></li>
+          <li><b>Ritual de Color</b><b class="price">$220.000</b><p>Devuelve el tono y el brillo al color deslavado, sin tinturas ni amoníaco.</p></li>
+          <li><b>Ritual Express</b><b class="price">$120.000</b><p>En el lavacabezas: brillo natural, hidratación y humectación. Ideal una vez al mes.</p></li>
+        </ul>
+        <p class="muted" style="font-size:14px;margin-top:14px">Los rituales no tienen efecto anti frizz.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <img class="rv" src="assets/img/detox.webp" alt="Terapia Detox en el cuero cabelludo" width="1200" height="1784" loading="lazy">
+      <img class="rv" src="assets/img/rizos.webp" alt="Rizos definidos después del Ritual de Rizos" width="1400" height="2488" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGÍA -->
+<section id="tecnologia">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><p class="label">Tecnología</p><h2 style="margin-top:14px">Once equipos trabajan contigo</h2></div>
+      <p class="muted">Luz roja, ozono, frío controlado y masaje para que cada activo llegue donde tiene que llegar.</p>
+    </div>
+    <div class="tech rv">
+      <article><img src="assets/img/tech/tricoscopio.webp" alt="" width="72" height="72" loading="lazy"><h3>Tricoscopio</h3><p>Muestra tu cuero cabelludo y tu fibra en detalle para diseñar tu protocolo.</p></article>
+      <article><img src="assets/img/tech/vaporozono.webp" alt="" width="72" height="72" loading="lazy"><h3>Vaporozono</h3><p>Vapor con ozono que prepara la fibra para que los activos penetren mejor.</p></article>
+      <article><img src="assets/img/tech/cryoterapia.webp" alt="" width="72" height="72" loading="lazy"><h3>Cryoterapia</h3><p>Frío controlado que sella la cutícula al final y realza el brillo.</p></article>
+      <article><img src="assets/img/tech/planchafria.webp" alt="" width="72" height="72" loading="lazy"><h3>Plancha fría de luz roja</h3><p>Fija los activos en la hebra sin calor y sin estresarla.</p></article>
+      <article><img src="assets/img/tech/planchacaliente.webp" alt="" width="72" height="72" loading="lazy"><h3>Plancha caliente de luz roja</h3><p>Calor suave que ayuda a mantener la humedad del cabello.</p></article>
+      <article><img src="assets/img/tech/altafrecuencia.webp" alt="" width="72" height="72" loading="lazy"><h3>Alta frecuencia</h3><p>Fortalece el cabello por nacer y activa la circulación.</p></article>
+      <article><img src="assets/img/tech/casco.webp" alt="" width="72" height="72" loading="lazy"><h3>Casco de luz UV roja</h3><p>Luz sobre todo el cuero cabelludo mientras la terapia actúa.</p></article>
+      <article><img src="assets/img/tech/pulpo.webp" alt="" width="72" height="72" loading="lazy"><h3>Pulpo de luz UV roja</h3><p>Luz envolvente que potencia la absorción de los activos.</p></article>
+      <article><img src="assets/img/tech/masajecapilar.webp" alt="" width="72" height="72" loading="lazy"><h3>Masajeador capilar</h3><p>Estimula la circulación y relaja durante la sesión.</p></article>
+      <article><img src="assets/img/tech/masajefacial.webp" alt="" width="72" height="72" loading="lazy"><h3>Masajeador facial</h3><p>Descanso para los ojos y el rostro mientras la terapia trabaja.</p></article>
+      <article><img src="assets/img/tech/masajeespalda.webp" alt="" width="72" height="72" loading="lazy"><h3>Masajeador de espalda</h3><p>Alivia cuello y hombros: tu sesión es también un rato de bienestar.</p></article>
+      <article class="quote"><p>“Una terapia capilar, y se te reinicia la vida.”</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="alt" id="proceso">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><p class="label">Cómo funciona</p><h2 style="margin-top:14px">Tres pasos, un cabello nuevo</h2></div>
+    </div>
+    <ol class="steps">
+      <li class="rv"><h3>Pide tu valoración</h3><p class="muted">Escríbenos por WhatsApp y separa tu cita con un adelanto de $50.000.</p></li>
+      <li class="rv"><h3>Recibe tu cronograma</h3><p class="muted">Sales con tu cronograma capilar y una guía de cuidado para casa.</p></li>
+      <li class="rv"><h3>Vuelve y acumula</h3><p class="muted">Tu tarjeta de fidelización premia cada sesión que completas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><p class="label">Planes capilares</p><h2 style="margin-top:14px">Más sesiones, mejor precio</h2></div>
+      <a class="link" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20planes%20capilares" target="_blank" rel="noopener">Elegir mi plan <span>→</span></a>
+    </div>
+    <table class="plans rv">
+      <thead><tr><th scope="col">Plan</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Antes</th><th scope="col" class="num">Ahorras</th></tr></thead>
+      <tbody>
+        <tr><td>1 terapia capilar + 1 Detox</td><td class="num price">$330.000</td><td class="num"><s>$410.000</s></td><td class="num save">$80.000</td></tr>
+        <tr><td>2 terapias capilares</td><td class="num price">$410.000</td><td class="num"><s>$520.000</s></td><td class="num save">$110.000</td></tr>
+        <tr><td>4 terapias de cuero cabelludo</td><td class="num price">$420.000</td><td class="num"><s>$600.000</s></td><td class="num save">$180.000</td></tr>
+        <tr><td>3 terapias capilares + 1 Detox</td><td class="num price">$690.000</td><td class="num"><s>$930.000</s></td><td class="num save">$240.000</td></tr>
+        <tr><td>6 terapias capilares + 1 Detox</td><td class="num price">$1.050.000</td><td class="num"><s>$1.710.000</s></td><td class="num save">$660.000</td></tr>
+        <tr><td>8 terapias capilares + 1 Detox</td><td class="num price">$1.650.000</td><td class="num"><s>$2.223.000</s></td><td class="num save">$573.000</td></tr>
+      </tbody>
+    </table>
+    <div class="terms rv">
+      <p><b>Pago anticipado</b>El plan se paga completo para reservar tus sesiones y aplicar el descuento.</p>
+      <p><b>Cancelación con 24 horas</b>Sin aviso, la sesión se da por realizada. Los planes no son reembolsables.</p>
+      <p><b>90 días para completarlo</b>Sesiones cada 8 a 30 días, según la recomendación profesional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="alt" id="testimonios">
+  <div class="wrap story">
+    <div class="rv">
+      <p class="label">Historias reales</p>
+      <blockquote style="margin-top:18px">Erika viajó <em>desde Ecuador</em> hasta nuestro Hair Studio.</blockquote>
+      <p class="lead" style="margin-top:20px">Las historias de nuestras clientas, contadas por ellas, en Instagram.</p>
+      <p style="margin-top:28px"><a class="link" href="https://www.instagram.com/bymanuelataborda/" target="_blank" rel="noopener">Ver en @bymanuelataborda <span>→</span></a></p>
+    </div>
+    <!-- ESPACIOS PARA TESTIMONIOS REALES: reemplazar cada .slot por un <video> o foto del testimonio con permiso de la clienta. -->
+    <div class="slots rv">
+      <a class="slot" href="https://www.instagram.com/bymanuelataborda/" target="_blank" rel="noopener">Testimonio en video 1</a>
+      <a class="slot" href="https://www.instagram.com/bymanuelataborda/" target="_blank" rel="noopener">Testimonio en video 2</a>
+      <a class="slot" href="https://www.instagram.com/bymanuelataborda/" target="_blank" rel="noopener">Testimonio en video 3</a>
+    </div>
+  </div>
+</section>
+
+<!-- TIENDA, FORMACIÓN, GIFT CARD -->
+<section id="tienda">
+  <div class="wrap">
+    <div class="head-row rv">
+      <div><p class="label">Para llevar y para aprender</p><h2 style="margin-top:14px">Tu rutina en casa, y nuestra escuela</h2></div>
+      <p class="muted">Cada kit incluye asesoría y cronograma capilar.</p>
+    </div>
+    <div class="shop">
+      <div class="rows-wrap rv">
+        <ul class="rows">
+          <li><b>Kit Lisos</b><b class="price">$185.000</b></li>
+          <li><b>Kit Proteínas</b><b class="price">$180.000</b></li>
+          <li><b>Kit Voluminizador</b><b class="price">$165.000</b></li>
+          <li><b>Kit Anti caída</b><b class="price">$145.000</b></li>
+          <li><b>Kit Rizos</b><b class="price">$145.000</b></li>
+          <li><b>Kit Reparador</b><b class="price">$115.000</b></li>
+          <li><b>Serum de uva 60 ml · 10 ml</b><b class="price">$98.000 · $38.000</b></li>
+          <li><b>Mascarilla de trigo</b><b class="price">$82.000</b></li>
+          <li><b>Protector capilar</b><b class="price">$40.000</b></li>
+        </ul>
+      </div>
+      <div class="offers">
+        <a class="offer rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20MasterClass" target="_blank" rel="noopener">
+          <p class="label">MasterClass</p>
+          <h3>De estilista a terapeuta capilar</h3>
+          <p class="muted">Presencial, 12 horas, con kit incluido. También online grupal de 8 horas por $690.000, o el programa completo “De cero a terapeuta capilar” en 3 días por $2.650.000.</p>
+          <span class="price">$980.000</span>
+        </a>
+        <a class="offer rv" href="https://wa.me/573206750506?text=Hola%2C%20quiero%20una%20Gift%20Card" target="_blank" rel="noopener">
+          <p class="label">Gift card</p>
+          <h3>Regala una terapia</h3>
+          <p class="muted">Un bono para quien quieras, redimible en los 40 días siguientes a la compra.</p>
+          <span class="price">Desde $150.000</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISITA -->
+<section id="visita" style="padding-top:0">
+  <div class="wrap visit rv">
+    <div class="visit-panel">
+      <p class="label">Visítanos</p>
+      <address><a href="https://www.google.com/maps/search/?api=1&query=Pedregales+de+Quimbayita+Cerritos+Pereira" target="_blank" rel="noopener">Pedregales de Quimbayita, casa 22 · Cerritos, Pereira</a></address>
+      <div class="facts">
+        <div><b>Horario</b>Lunes a sábado<br>9:30 a. m. · 11:30 a. m.<br>2:30 p. m. · 4:30 p. m.</div>
+        <div><b>Domingos</b>Un domingo cada 15 días y todos los domingos de diciembre.</div>
+        <div><b>Reserva</b>Con un adelanto de $50.000 por WhatsApp.</div>
+        <div><b>Pagos</b>Efectivo, Bancolombia, Nequi, Daviplata y tarjetas (datáfono o link con recargo del 10%).</div>
+      </div>
+      <a class="btn" href="https://wa.me/573206750506?text=Hola%20Manuela%2C%20quiero%20agendar%20mi%20cita" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <img src="assets/img/recepcion.webp" alt="Recepción del Hair Studio By Manuela Taborda" width="1400" height="2488" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="assets/img/firma.png" alt="By Manuela Taborda" width="200" height="56">
+        <p class="muted" style="max-width:36ch">Hair Studio privado y personalizado, especializado en la recuperación de la fibra capilar y la salud del cuero cabelludo.</p>
+      </div>
+      <div><h4>Estudio</h4><ul><li><a href="#diagnostico">Diagnóstico</a></li><li><a href="#terapias">Terapias</a></li><li><a href="#planes">Planes</a></li><li><a href="#tienda">Kits y formación</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/573206750506" target="_blank" rel="noopener">WhatsApp 320 675 0506</a></li><li><a href="mailto:bymanuelataborda@gmail.com">bymanuelataborda@gmail.com</a></li><li><a href="https://www.instagram.com/bymanuelataborda/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h4>Dónde</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Pedregales+de+Quimbayita+Cerritos+Pereira" target="_blank" rel="noopener">Cerritos, Pereira</a></li><li class="muted">Lunes a sábado</li></ul></div>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> By Manuela Taborda · Terapias capilares</span><span>Fotografías del estudio By Manuela Taborda</span></div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acción rápida">
+  <a class="btn" href="https://wa.me/573206750506?text=Hola%20Manuela%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n%20capilar" target="_blank" rel="noopener">Agenda tu valoración</a>
+</nav>
+
+<script src="assets/comun.js" defer></script>
+</body>
+</html>
